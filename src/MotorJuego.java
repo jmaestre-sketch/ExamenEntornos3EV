@@ -96,7 +96,7 @@ public class MotorJuego {
 
         System.out.println("\n--- 🔄 Actualizando fotograma (Frame) ---");
         for (EntidadVideojuego entidad : entidades) {
-            entid.renderizar();
+            entidad.renderizar(); // <--- ¡AQUÍ ESTABA EL ERROR CORREGIDO!
         }
         // Ejecuta la detección automática de choques en cada frame
         verificarColisiones();

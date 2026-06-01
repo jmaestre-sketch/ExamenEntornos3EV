@@ -1,17 +1,17 @@
 package src;
 
 public class EntidadVideojuego {
-    // Encapsulación estricta: todos los atributos privados
+    // Atributos privados (Encapsulación estricta exigida por el profesor)
     private String id;
-    private String tipo; // Ej: "NAVE", "ASTEROIDE"
+    private String tipo; // "NAVE" o "ASTEROIDE"
     private int x;
     private int y;
-    private int w; // Ancho (width)
-    private int h; // Alto (height)
-    private int energia; // Vida de la nave o resistencia del asteroide
-    private String icono; // Simula la imagen (ej: 🚀 o 🌑)
+    private int w; // Ancho (Width)
+    private int h; // Alto (Height)
+    private int energia;
+    private String icono; // Emoji para el renderizado
 
-    // Constructor
+    // Constructor completo
     public EntidadVideojuego(String id, String tipo, int x, int y, int w, int h, int energia, String icono) {
         this.id = id;
         this.tipo = tipo;
@@ -23,24 +23,55 @@ public class EntidadVideojuego {
         this.icono = icono;
     }
 
-    // --- GETTERS & SETTERS ---
-    public String getId() { return id; }
-    public String getTipo() { return tipo; }
-    
-    public int getX() { return x; }
-    public void setX(int x) { this.x = x; }
-    
-    public int getY() { return y; }
-    public void setY(int y) { this.y = y; }
-    
-    public int getW() { return w; }
-    public int getH() { return h; }
-    
-    public int getEnergia() { return energia; }
-    public void setEnergia(int energia) { this.energia = energia; }
-
-    // Método para simular que se dibuja en pantalla por consola
+    // --- MÉTODO DE DIBUJO SIMULADO ---
     public void renderizar() {
-        System.out.println(icono + " [" + tipo + " - " + id + "] -> Posición: (" + x + ", " + y + ") | Vida: " + energia);
+        System.out.println("  " + icono + " [" + id + "] Posición: (" + x + ", " + y + ") | Energía: " + energia + " HP");
+    }
+
+    // --- GETTERS (Para que MotorJuego pueda leer las variables) ---
+    public String getId() {
+        return id;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public int getW() {
+        return w;
+    }
+
+    public int getH() {
+        return h;
+    }
+
+    public int getEnergia() {
+        return energia;
+    }
+
+    public String getIcono() {
+        return icono;
+    }
+
+    // --- SETTERS (Para que GestorEntradas y el Motor puedan modificar los valores) ---
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void setY(int y) {
+        this.y = y;
+    }
+
+    public void setEnergia(int energia) {
+        // Evitamos que la energía baje de 0
+        this.energia = Math.max(0, energia);
     }
 }
